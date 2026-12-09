@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>THE UNTOLD VERSE — Universal Cinema Studio (4K MP4 • Cloud SFX • Engine v4.0)</title>
+  <style>
+    :root {
+      --bg-deep: #090c14;
+      --bg-card: #111624;
+      --bg-elev: #171d2f;
+      --bg-input: #0e1320;
+      --border: #252f47;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --gold: #f5b942;
+      --gold-bright: #ffd975;
+      --gold-dim: rgba(245, 185, 66, 0.16);
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.16);
+      --cyan: #22d3ee;
+      --orange-cta1: #f97316;
+      --orange-cta2: #ea3829;
+      --danger: #ef4444;
+      --text: #eef2fa;
+      --muted: #8f9db8;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: radial-gradient(circle at 50% 0%, #141b2e 0%, var(--bg-deep) 60%);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      line-height: 1.4;
+      min-height: 100vh;
+    }
+
+    /* STRICT ZERO-OVERFLOW ARMOR FOR ALL PORTRAIT MOBILE & XIAOMI PAD 6 SCREENS */
+    .studio-shell, .studio-grid, .col-left, .col-right, .card,
+    .grid-2, .grid-3, .btn-row, .seg-bar, .row-between, .slider-box, .toggle-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .studio-shell {
+      width: 100%;
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 12px 12px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TOP BRAND HEADER CARD */
+    .brand-header {
+      background: linear-gradient(135deg, #13192a 0%, #191727 55%, #111624 100%);
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo-svg {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(245, 185, 66, 0.35));
+    }
+
+    .brand-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(16px, 3.6vw, 22px);
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, #f09520, #fff1c2 45%, #f5c445 75%, #e6821c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      overflow-wrap: break-word;
+    }
+
+    .brand-sub {
+      font-size: clamp(10.5px, 2.2vw, 12px);
+      color: var(--muted);
+      margin-top: 2px;
+      overflow-wrap: break-word;
+    }
+
+    .module-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 76px;
+      overflow-y: auto;
+      padding-top: 2px;
+    }
+
+    .mod-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(127, 29, 29, 0.28);
+      color: #fca5a5;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mod-pill.loaded {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(6, 78, 59, 0.38);
+      color: #6ee7b7;
+    }
+
+    .mod-pill.summary {
+      border-color: rgba(245, 185, 66, 0.5);
+      background: rgba(245, 185, 66, 0.14);
+      color: var(--gold-bright);
+      cursor: pointer;
+    }
+
+    /* MAIN ADAPTIVE WORKSPACE GRID (PC/LANDSCAPE 2-COL | PORTRAIT 1-COL) */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (min-width: 1080px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+        gap: 14px;
+      }
+      .col-left {
+        position: sticky;
+        top: 12px;
+      }
+    }
+
+    .col-left, .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* SHARED STUDIO CARDS */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .card-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
+
+    /* 16:9 STAGE PREVIEW VIEWPORT */
+    .stage-card {
+      padding: 8px;
+      background: #07090f;
+      border: 1px solid rgba(245, 185, 66, 0.36);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #04060c;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    canvas#stageCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .stage-hud {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .stage-pill {
+      pointer-events: auto;
+      background: rgba(11, 15, 26, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      max-width: 65%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stage-hud-right {
+      display: flex;
+      gap: 5px;
+      pointer-events: auto;
+      flex-shrink: 0;
+    }
+
+    .hud-btn {
+      background: rgba(11, 15, 26, 0.86);
+      border: 1px solid rgba(245, 185, 66, 0.48);
+      color: var(--gold-bright);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hud-btn.active {
+      background: var(--gold);
+      color: #161006;
+    }
+
+    /* LIVE MP4 EXPORT OVERLAY INSIDE STAGE */
+    .export-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 9, 18, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      gap: 10px;
+      z-index: 10;
+      text-align: center;
+    }
+    .export-overlay.show { display: flex; }
+    .export-title { font-size: 15px; font-weight: 800; color: var(--gold-bright); }
+    .export-sub { font-size: 12px; color: #cfd8ea; max-width: 92%; }
+    .progress-track {
+      width: min(440px, 90%);
+      height: 11px;
+      background: #1d263d;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #324063;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--orange-cta1));
+      transition: width 0.12s linear;
+    }
+
+    /* TIMELINE SCRUBBER + LIVE VO WAVEFORM */
+    .scrub-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .timecode {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 8px;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .wave-scrub-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 6px;
+      overflow: hidden;
+    }
+
+    canvas#waveCanvas {
+      position: absolute;
+      inset: 2px 6px;
+      width: calc(100% - 12px);
+      height: calc(100% - 4px);
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    input#slScrub {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin: 0;
+    }
+
+    /* BUTTONS, CHIPS & SEGMENTED CONTROLS */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid #303d5e;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn:hover { border-color: #546899; background: #202840; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f7c348, #d98718);
+      color: #161006;
+      border-color: #ffe08a;
+    }
+    .btn-gold:hover { background: linear-gradient(135deg, #ffd162, #e5931f); border-color: #fff0b8; }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #041d15;
+      border-color: #34d399;
+    }
+    .btn-emerald:hover { background: linear-gradient(135deg, #22c993, #0fa977); }
+
+    .btn-cyan {
+      background: rgba(14, 52, 74, 0.72);
+      color: #7ee7f8;
+      border-color: #1d6f8f;
+    }
+
+    .btn-toggle.on {
+      background: rgba(245, 185, 66, 0.16);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .btn-hero-mp4 {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 11px;
+      background: linear-gradient(90deg, var(--orange-cta1), var(--orange-cta2));
+      color: #fff;
+      border: 1px solid #ff9a76;
+      box-shadow: 0 6px 20px rgba(234, 56, 41, 0.34);
+    }
+    .btn-hero-mp4:hover { filter: brightness(1.06); }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #f87171;
+      color: #fecaca;
+    }
+
+    /* SEGMENTED BARS */
+    .seg-bar {
+      display: flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .seg-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 7px;
+      padding: 7px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.14s;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: linear-gradient(135deg, #f7c348, #df901b);
+      color: #161006;
+    }
+
+    /* RESPONSIVE FORM GRIDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2.stack-sm { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      background: var(--bg-input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      text-overflow: ellipsis;
+    }
+    input:focus, select:focus { border-color: var(--gold); }
+
+    /* SLIDERS */
+    .slider-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      gap: 6px;
+    }
+    .slider-head strong { color: var(--gold-bright); font-weight: 800; }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* TOGGLE SWITCH CARDS */
+    .toggle-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .toggle-copy { min-width: 0; flex: 1; }
+    .toggle-copy strong { display: block; font-size: 12.5px; color: var(--text); }
+    .toggle-copy span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: #2b3550;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .switch-slider { background: var(--emerald); }
+    .switch input:checked + .switch-slider::before { transform: translateX(20px); }
+
+    /* SCENE JUMP NAVIGATOR */
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 7px;
+      max-height: 215px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .scene-btn {
+      text-align: left;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 9px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      transition: all 0.14s;
+    }
+    .scene-btn:hover { border-color: #566b9e; background: #161e33; }
+    .scene-btn.active {
+      border-color: var(--gold);
+      background: rgba(245, 185, 66, 0.14);
+    }
+    .scene-btn .sc-meta {
+      font-size: 10px;
+      font-family: ui-monospace, monospace;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .scene-btn .sc-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* TELEMETRY LOG */
+    .log-box {
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #f3d078;
+      max-height: 155px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .sync-row {
+      display: grid;
+      grid-template-columns: minmax(0, 175px) minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .sync-row { grid-template-columns: 1fr; }
+    }
+
+    .url-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 7px;
+      align-items: stretch;
+    }
+    @media (max-width: 640px) {
+      .url-row { grid-template-columns: 1fr 1fr; }
+      .url-row input { grid-column: 1 / -1; }
+    }
+
+    .style-seg {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    @media (max-width: 520px) {
+      .style-seg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <!-- HIDDEN MULTI-FILE PICKERS -->
+  <input type="file" id="pickJS" accept=".js" multiple style="display:none" />
+  <input type="file" id="pickBatchVO" accept="audio/*" multiple style="display:none" />
+  <input type="file" id="pickActiveVO" accept="audio/*" style="display:none" />
+  <input type="file" id="pickLocalSFX" accept="audio/*" multiple style="display:none" />
+  <input type="file" id="pickBGM" accept="audio/*" style="display:none" />
+  <input type="file" id="pickLogoPNG" accept="image/png,image/webp,image/svg+xml" style="display:none" />
+
+  <div class="studio-shell">
+    <!-- ======================================================================
+         TOP BRAND HEADER — THE UNTOLD VERSE (EXACT INLINE VECTOR LOGO!)
+         ====================================================================== -->
+    <header class="brand-header">
+      <div class="brand-top">
+        <!-- Exact Circular Emblem SVG Matching THE UNTOLD VERSE Official Logo -->
+        <svg class="brand-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="The Untold Verse Logo">
+          <defs>
+            <radialGradient id="uvBg" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#172742"/>
+              <stop offset="100%" stop-color="#060a14"/>
+            </radialGradient>
+            <linearGradient id="uvRing" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fffdf4"/>
+              <stop offset="65%" stop-color="#f7e28e"/>
+              <stop offset="100%" stop-color="#fff5cf"/>
+            </linearGradient>
+            <linearGradient id="uvFlame" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#fff6a8"/>
+              <stop offset="50%" stop-color="#ffd028"/>
+              <stop offset="100%" stop-color="#c95a06"/>
+            </linearGradient>
+            <linearGradient id="uvPage" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fff6cf"/>
+              <stop offset="50%" stop-color="#df9a34"/>
+              <stop offset="100%" stop-color="#fff6cf"/>
+            </linearGradient>
+          </defs>
+          <!-- 24 Alternating Sunburst Petals -->
+          <g transform="translate(100,100)">
+            <g id="uvPetals">
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(15)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(30)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(45)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(60)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(75)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(90)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(105)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(120)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(135)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(150)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(165)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(180)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(195)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(210)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(225)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(240)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(255)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(270)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(285)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(300)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(315)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f8f2df" transform="rotate(330)"/>
+              <path d="M-5,-83 Q0,-97 5,-83 Z" fill="#f2b418" transform="rotate(345)"/>
+            </g>
+            <circle r="81" fill="url(#uvBg)"/>
+            <circle r="80" fill="none" stroke="url(#uvRing)" stroke-width="10"/>
+            <circle r="74" fill="none" stroke="#3b1c08" stroke-width="1.8"/>
+            <circle r="67" fill="none" stroke="rgba(255,244,206,0.65)" stroke-width="1.2"/>
+            <!-- Side Golden Wing Tips -->
+            <path d="M-22,18 Q-40,4 -44,-12 Q-45,6 -39,22 Z" fill="#f7c83c"/>
+            <path d="M22,18 Q40,4 44,-12 Q45,6 39,22 Z" fill="#f7c83c"/>
+            <!-- Open Scripture Cover & Pages -->
+            <path d="M0,43 L-54,31 L-50,13 L0,25 L50,13 L54,31 Z" fill="#9c4608" stroke="#3b1604" stroke-width="1.5"/>
+            <path d="M0,34 Q-24,23 -47,27 L-50,10 Q-25,6 0,21 Q25,6 50,10 L47,27 Q24,23 0,34 Z" fill="url(#uvPage)"/>
+            <circle cy="34" r="4.8" fill="#f8f2e0" stroke="#6e2e08" stroke-width="1.6"/>
+            <!-- 3-Layer Sacred Flame -->
+            <path d="M0,21 C-26,4 -25,-24 0,-41 C25,-24 26,4 0,21 Z" fill="url(#uvFlame)"/>
+            <path d="M0,16 C-9,-2 -8,-18 0,-29 C8,-18 9,-2 0,16 Z" fill="#7a2f08"/>
+            <path d="M0,11 C-4.5,-2 -4,-13 0,-20 C4,-13 4.5,-2 0,11 Z" fill="#fffdf5"/>
+            <!-- Celestial Bindu Orb -->
+            <circle cy="-51" r="9.5" fill="none" stroke="#ebb026" stroke-width="2.2"/>
+            <circle cy="-51" r="6.4" fill="#fffdf2"/>
+          </g>
+        </svg>
+
+        <div class="brand-copy">
+          <div class="brand-title">THE UNTOLD VERSE — CINEMA STUDIO</div>
+          <div class="brand-sub">4K UHD / 2K / 1080p / 720p • Streaming MP4 (RAM-Flush H.264 + AAC) • GitHub Cloud SFX • Universal Engine v4.0</div>
+        </div>
+      </div>
+
+      <!-- Dynamic Universal Module Status Strip -->
+      <div class="module-pills" id="modulePills"></div>
+    </header>
+
+    <!-- ======================================================================
+         MAIN ADAPTIVE WORKSPACE (2-COL ON PC/LANDSCAPE | 1-COL ON PORTRAIT)
+         ====================================================================== -->
+    <div class="studio-grid">
+      <!-- LEFT COLUMN: 16:9 STAGE + TRANSPORT + SCENE JUMP + TELEMETRY -->
+      <div class="col-left">
+        <!-- 16:9 CINEMA VIEWPORT -->
+        <section class="card stage-card">
+          <div class="stage-box" id="stageBox">
+            <canvas id="stageCanvas" width="1920" height="1080"></canvas>
+
+            <div class="stage-hud">
+              <div class="stage-pill" id="stageStatusPill">📦 Load engine.js + part modules</div>
+              <div class="stage-hud-right">
+                <button class="hud-btn" id="btnGuides" title="Toggle YouTube Safe-Zone & 2.39:1 Guides">📏 Guides</button>
+                <button class="hud-btn" id="btnFullscreen" title="Fullscreen Cinema Preview">⛶ Fullscreen</button>
+              </div>
+            </div>
+
+            <!-- Export Progress Overlay -->
+            <div class="export-overlay" id="exportOverlay">
+              <div class="export-title" id="expTitle">🎥 Rendering Pure H.264 MP4...</div>
+              <div class="export-sub" id="expSub">Initializing WebCodecs + 48kHz AAC Audio...</div>
+              <div class="progress-track"><div class="progress-fill" id="expFill"></div></div>
+              <button class="btn btn-danger" id="btnCancelExport">🛑 Cancel Export</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PLAYBACK & TRANSPORT CONTROLS -->
+        <section class="card">
+          <div class="scrub-row">
+            <div class="timecode" id="timecode">00:00.0 / 00:00.0</div>
+            <div class="wave-scrub-wrap">
+              <canvas id="waveCanvas" width="600" height="28"></canvas>
+              <input type="range" id="slScrub" min="0" max="100" step="0.05" value="0" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-gold" id="btnPlay">▶ Play</button>
+            <button class="btn" id="btnZero">⏮ 0:00</button>
+            <button class="btn" id="btnBack5">-5s</button>
+            <button class="btn" id="btnFwd5">+5s</button>
+            <button class="btn btn-toggle on" id="btnAudio">🎙️ Audio ON</button>
+            <button class="btn btn-toggle on" id="btnSFX">✨ SFX ON</button>
+            <button class="btn btn-cyan" id="btnPNG">📸 PNG</button>
+            <button class="btn btn-toggle on" id="btnTiles">🏷️ Tiles ON</button>
+            <button class="btn btn-toggle on" id="btnLetterbox">🎞️ 2.39:1 ON</button>
+            <button class="btn btn-toggle on" id="btnLipSync">🗣️ Lip-Sync</button>
+          </div>
+
+          <div class="sync-row">
+            <div class="seg-bar">
+              <button class="seg-btn active" id="btnModeSingle">Single Part</button>
+              <button class="seg-btn" id="btnModeFull">Full Movie</button>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-head">
+                <span>Audio Sync Offset (Active Part): <strong id="valSync">0.00s</strong></span>
+                <button class="btn" id="btnResetSync" style="padding:3px 9px;font-size:11px">Reset</button>
+              </div>
+              <input type="range" id="slSync" min="-2.00" max="2.00" step="0.02" value="0" />
+            </div>
+          </div>
+        </section>
+
+        <!-- SCENE JUMP NAVIGATOR -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">SCENE JUMP NAVIGATOR</div>
+            <div class="card-badge" id="sceneCountBadge">0 SCENES</div>
+          </div>
+          <div class="scene-grid" id="sceneGrid">
+            <div style="font-size:12px;color:var(--muted);grid-column:1/-1">
+              Load any chapter part (.js) to jump directly to any shot.
+            </div>
+          </div>
+        </section>
+
+        <!-- STUDIO TELEMETRY & LOG -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">STUDIO TELEMETRY &amp; LOG</div>
+            <button class="btn" id="btnClearLog" style="padding:4px 10px;font-size:11px">Clear</button>
+          </div>
+          <div class="log-box" id="logBox"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: ALL 5 STUDIO CONTROL SECTIONS -->
+      <div class="col-right">
+        <!-- 1. CHAPTER MODULES, AUDIOS & MEDIA -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">1. CHAPTER MODULES, AUDIOS &amp; MEDIA</div>
+            <div class="card-badge" id="audioCountBadge">0 / 0 AUDIOS</div>
+          </div>
+
+          <div class="grid-2 stack-sm">
+            <div class="field">
+              <label for="inProjectName">Project / Chapter Export Name</label>
+              <input type="text" id="inProjectName" value="mahabali_hanuman_ep1" />
+            </div>
+            <div class="field">
+              <label for="selActivePart">Active Chapter Part</label>
+              <select id="selActivePart">
+                <option value="">No Parts Loaded Yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <button class="btn btn-gold" id="btnLoadJS">📁 Load Parts / JS (.js)</button>
+            <button class="btn btn-emerald" id="btnBatchVO">⚡ Batch Audios (Part 1–7)</button>
+            <button class="btn btn-cyan" id="btnActiveVO">🎙️ Load Active Part VO</button>
+          </div>
+        </section>
+
+        <!-- 2. CLOUD SFX CDN (GITHUB PAGES) & CUSTOM BGM MIXER -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">2. CLOUD SFX CDN (GITHUB PAGES) &amp; CUSTOM BGM MIXER</div>
+            <div class="card-badge" id="sfxCountBadge">0 / 15 SFX READY</div>
+          </div>
+
+          <div class="url-row">
+            <input type="text" id="inCloudUrl" value="https://theuntoldverse.github.io/untold-verse-sfx/sfx/" />
+            <button class="btn btn-emerald" id="btnFetchSFX">☁️ Fetch Cloud SFX</button>
+            <button class="btn btn-gold" id="btnLocalSFX">📁 Local SFX</button>
+          </div>
+
+          <div class="grid-2">
+            <button class="btn btn-cyan" id="btnAttachBGM">🎶 Attach BGM Track</button>
+            <button class="btn" id="btnClearBGM">✕ Clear BGM</button>
+          </div>
+
+          <div class="toggle-card">
+            <div class="toggle-copy">
+              <strong>Smart Auto-Duck BGM</strong>
+              <span>Automatically softens BGM (-6dB) while Narrator or Characters speak</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chkAutoDuck" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="grid-3">
+            <div class="slider-box">
+              <div class="slider-head"><span>Voiceover Vol</span><strong id="valVoVol">108%</strong></div>
+              <input type="range" id="slVoVol" min="0" max="160" step="1" value="108" />
+            </div>
+            <div class="slider-box">
+              <div class="slider-head"><span>Action SFX Vol</span><strong id="valSfxVol">82%</strong></div>
+              <input type="range" id="slSfxVol" min="0" max="150" step="1" value="82" />
+            </div>
+            <div class="slider-box">
+              <div class="slider-head"><span>BGM Volume</span><strong id="valBgmVol">12%</strong></div>
+              <input type="range" id="slBgmVol" min="0" max="100" step="1" value="12" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SUBTITLES & .SRT EXPORT -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">3. SUBTITLES &amp; .SRT EXPORT</div>
+            <div class="card-badge" id="linesCountBadge">0 LINES</div>
+          </div>
+
+          <div class="toggle-card">
+            <div class="toggle-copy">
+              <strong>Show / Burn Subtitles</strong>
+              <span>3–5 word chunked display with active word highlight &amp; exact pause gaps</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chkSubs" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="grid-2 stack-sm">
+            <div class="field">
+              <label>Language</label>
+              <div class="seg-bar">
+                <button class="seg-btn active" data-lang="hi">हिंदी / Original</button>
+                <button class="seg-btn" data-lang="en">English</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Words On Screen</label>
+              <div class="seg-bar">
+                <button class="seg-btn" data-wds="3">3 Wds</button>
+                <button class="seg-btn active" data-wds="4">4 Wds</button>
+                <button class="seg-btn" data-wds="5">5 Wds</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Subtitle Highlight Variation (5 Trending Styles)</label>
+            <div class="style-seg" id="subStyleBar">
+              <button class="seg-btn active" data-substyle="karaoke_pill">Karaoke Pill</button>
+              <button class="seg-btn" data-substyle="active_glow">Active Glow</button>
+              <button class="seg-btn" data-substyle="bold_pop">Bold Pop</button>
+              <button class="seg-btn" data-substyle="divya_gold">Divya Gold</button>
+              <button class="seg-btn" data-substyle="sacred_serif">Sacred Serif</button>
+            </div>
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-head"><span>Caption Micro-Trim: <strong id="valCapTrim">0.00s</strong></span></div>
+            <input type="range" id="slCapTrim" min="-1.00" max="1.00" step="0.02" value="0" />
+          </div>
+
+          <div class="grid-2">
+            <button class="btn" id="btnSrtPartHi">↓ Part हिंदी .srt</button>
+            <button class="btn" id="btnSrtPartEn">↓ Part English .srt</button>
+            <button class="btn" id="btnSrtFullHi">↓ Full Movie हिंदी .srt</button>
+            <button class="btn" id="btnSrtFullEn">↓ Full Movie EN .srt</button>
+          </div>
+        </section>
+
+        <!-- 4. ON-SCREEN BRAND WATERMARK -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">4. ON-SCREEN BRAND WATERMARK</div>
+            <div class="card-badge">4K VECTOR EMBLEM</div>
+          </div>
+
+          <div class="toggle-card">
+            <div class="toggle-copy">
+              <strong>On-Screen Brand Watermark</strong>
+              <span>Corner brand badge: THE UNTOLD VERSE (Auto-avoids Bilingual Tiles!)</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chkWatermark" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="grid-2 stack-sm">
+            <div class="field">
+              <label for="selWmStyle">Corner Style</label>
+              <select id="selWmStyle">
+                <option value="logo_text">Logo + Text Badge</option>
+                <option value="emblem_only">Emblem Icon Only</option>
+                <option value="minimal_text">Minimal Text Crest</option>
+                <option value="gold_pill">Gold Pill Badge</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selWmPos">Corner Position</label>
+              <select id="selWmPos">
+                <option value="top-right">Top-Right</option>
+                <option value="top-left">Top-Left</option>
+                <option value="bottom-right">Bottom-Right</option>
+                <option value="bottom-left">Bottom-Left</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-head"><span>On-Screen Opacity</span><strong id="valWmOp">72%</strong></div>
+            <input type="range" id="slWmOp" min="10" max="100" step="1" value="72" />
+          </div>
+
+          <div class="grid-2 stack-sm">
+            <button class="btn" id="btnCustomLogo">🖼️ Custom Logo PNG (Optional)</button>
+            <button class="btn" id="btnResetLogo">↺ Use Built-In 4K Vector</button>
+          </div>
+        </section>
+
+        <!-- 5. RAM-FLUSHING MP4 & AUDIO STEMS EXPORT -->
+        <section class="card">
+          <div class="card-head">
+            <div class="card-title">5. RAM-FLUSHING MP4 &amp; AUDIO STEMS EXPORT</div>
+            <div class="card-badge">H.264 + AAC-LC</div>
+          </div>
+
+          <div class="grid-2 stack-sm">
+            <div class="field">
+              <label for="selRes">Resolution (16:9)</label>
+              <select id="selRes">
+                <option value="3840x2160">4K UHD (3840×2160)</option>
+                <option value="2560x1440">2K QHD (2560×1440)</option>
+                <option value="1920x1080" selected>1080p Full HD (1920×1080)</option>
+                <option value="1280x720">720p HD (1280×720)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="selFps">Frame Rate</label>
+              <select id="selFps">
+                <option value="60">60 FPS (Ultra Cinema)</option>
+                <option value="30" selected>30 FPS (Fast)</option>
+                <option value="24">24 FPS (Film Look)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="inStartSec">Start (sec)</label>
+              <input type="number" id="inStartSec" value="0" min="0" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="inEndSec">End (sec)</label>
+              <input type="number" id="inEndSec" value="0" min="0" step="0.1" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" data-range="full">Full Part</button>
+            <button class="btn" data-range="0-45">0–45s</button>
+            <button class="btn" data-range="45-90">45–90s</button>
+            <button class="btn" data-range="90-end">90s–End</button>
+          </div>
+
+          <div class="toggle-card">
+            <div class="toggle-copy">
+              <strong>Include Voiceover + Action SFX + BGM in MP4</strong>
+              <span>Pre-baked 48kHz stereo master audio track (AAC-LC)</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chkIncludeAudio" checked />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-card">
+            <div class="toggle-copy">
+              <strong>Clean 4K PNG Thumbnail Mode</strong>
+              <span>Hides Subtitles &amp; 2.39:1 bars when tapping 📸 PNG (3840×2160)</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chkCleanThumb" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <button class="btn btn-hero-mp4" id="btnExportPartMP4">🎥 Export Active Part MP4 (RAM-Flush)</button>
+
+          <div class="grid-2">
+            <button class="btn" id="btnExportChunks">📦 45s Chunks (4K Safe)</button>
+            <button class="btn" id="btnBatchExport">🎞️ Batch Export All Parts</button>
+            <button class="btn btn-emerald" id="btnExportFullMovie">🎬 Full Stitched Movie MP4</button>
+            <button class="btn" id="btnExportMasterWAV">🎧 Export Master WAV</button>
+          </div>
+
+          <button class="btn btn-cyan" id="btnExportSFXStem" style="width:100%">
+            🔊 Export Only SFX Stem (.wav — Zero VO / Zero BGM)
+          </button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       AUTO-LOAD SAME-FOLDER MODULES (Works on PC; Xiaomi Pad 6 uses Load .js!)
+       ======================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.min.js" onerror="void 0"></script>
+  <script src="engine.js" onerror="void 0"></script>
+
+  <!-- 8 Locked Sets -->
+  <script src="set_swarglok.js" onerror="void 0"></script>
+  <script src="set_samudra.js" onerror="void 0"></script>
+  <script src="set_meghshikhar.js" onerror="void 0"></script>
+  <script src="set_sumeru.js" onerror="void 0"></script>
+  <script src="set_gufa.js" onerror="void 0"></script>
+  <script src="set_surya_akash.js" onerror="void 0"></script>
+  <script src="set_ashram.js" onerror="void 0"></script>
+  <script src="set_van.js" onerror="void 0"></script>
+
+  <!-- 14 Locked Characters -->
+  <script src="char_hanuman.js" onerror="void 0"></script>
+  <script src="char_anjana.js" onerror="void 0"></script>
+  <script src="char_jambavan.js" onerror="void 0"></script>
+  <script src="char_vayudev.js" onerror="void 0"></script>
+  <script src="char_bal_hanuman.js" onerror="void 0"></script>
+  <script src="char_kesari_kunjar.js" onerror="void 0"></script>
+  <script src="char_garuda.js" onerror="void 0"></script>
+  <script src="char_ram_lakshman.js" onerror="void 0"></script>
+  <script src="char_indra.js" onerror="void 0"></script>
+  <script src="char_rahu_surya.js" onerror="void 0"></script>
+  <script src="char_sugriva.js" onerror="void 0"></script>
+  <script src="char_vanar_sena.js" onerror="void 0"></script>
+  <script src="char_rishi_muni.js" onerror="void 0"></script>
+  <script src="char_devta_sabha.js" onerror="void 0"></script>
+
+  <!-- Project Parts (Auto-detected if present in same folder!) -->
+  <script src="part1_timeline.js" onerror="void 0"></script>
+  <script src="part2_timeline.js" onerror="void 0"></script>
+  <script src="part3_timeline.js" onerror="void 0"></script>
+  <script src="part4_timeline.js" onerror="void 0"></script>
+  <script src="part5_timeline.js" onerror="void 0"></script>
+  <script src="part6_timeline.js" onerror="void 0"></script>
+  <script src="part7_timeline.js" onerror="void 0"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'untold_verse_studio_prefs_v4';
+      const MAX_LOG_LINES = 120;
+      const logLines = [];
+      let engine = null;
+      let pillsExpanded = false;
+
+      const $ = (id) => document.getElementById(id);
+
+      // ----------------------------------------------------------------------
+      // 1. TELEMETRY LOGGER (CAPPED RING BUFFER — ZERO DOM BLOAT!)
+      // ----------------------------------------------------------------------
+      function log(msg) {
+        const d = new Date();
+        const ts = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+        logLines.push(`[${ts}] ${msg}`);
+        if (logLines.length > MAX_LOG_LINES) logLines.shift();
+        const box = $('logBox');
+        if (box) {
+          box.textContent = logLines.join('\n');
+          box.scrollTop = box.scrollHeight;
+        }
+      }
+
+      function fmtTime(sec) {
+        const s = Math.max(0, Number(sec) || 0);
+        const m = Math.floor(s / 60);
+        const rem = (s % 60).toFixed(1).padStart(4, '0');
+        return `${String(m).padStart(2, '0')}:${rem}`;
+      }
+
+      // ----------------------------------------------------------------------
+      // 2. PREFERENCES PERSISTENCE (localStorage)
+      // ----------------------------------------------------------------------
+      function savePrefs() {
+        try {
+          const prefs = {
+            projectName: $('inProjectName').value,
+            cloudUrl: $('inCloudUrl').value,
+            voVol: $('slVoVol').value,
+            sfxVol: $('slSfxVol').value,
+            bgmVol: $('slBgmVol').value,
+            autoDuck: $('chkAutoDuck').checked,
+            showSubs: $('chkSubs').checked,
+            subLang: engine ? engine.subLang : 'hi',
+            subWds: engine ? engine.subWordsOnScreen : 4,
+            subStyle: engine ? engine.subStyle : 'karaoke_pill',
+            capTrim: $('slCapTrim').value,
+            wmOn: $('chkWatermark').checked,
+            wmStyle: $('selWmStyle').value,
+            wmPos: $('selWmPos').value,
+            wmOp: $('slWmOp').value,
+            res: $('selRes').value,
+            fps: $('selFps').value,
+            incAudio: $('chkIncludeAudio').checked,
+            cleanThumb: $('chkCleanThumb').checked
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+        } catch (_) {}
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (p.projectName) $('inProjectName').value = p.projectName;
+          if (p.cloudUrl) $('inCloudUrl').value = p.cloudUrl;
+          if (p.voVol !== undefined) { $('slVoVol').value = p.voVol; $('valVoVol').textContent = p.voVol + '%'; }
+          if (p.sfxVol !== undefined) { $('slSfxVol').value = p.sfxVol; $('valSfxVol').textContent = p.sfxVol + '%'; }
+          if (p.bgmVol !== undefined) { $('slBgmVol').value = p.bgmVol; $('valBgmVol').textContent = p.bgmVol + '%'; }
+          if (p.autoDuck !== undefined) $('chkAutoDuck').checked = p.autoDuck;
+          if (p.showSubs !== undefined) $('chkSubs').checked = p.showSubs;
+          if (p.capTrim !== undefined) { $('slCapTrim').value = p.capTrim; $('valCapTrim').textContent = Number(p.capTrim).toFixed(2) + 's'; }
+          if (p.wmOn !== undefined) $('chkWatermark').checked = p.wmOn;
+          if (p.wmStyle) $('selWmStyle').value = p.wmStyle;
+          if (p.wmPos) $('selWmPos').value = p.wmPos;
+          if (p.wmOp !== undefined) { $('slWmOp').value = p.wmOp; $('valWmOp').textContent = p.wmOp + '%'; }
+          if (p.res) $('selRes').value = p.res;
+          if (p.fps) $('selFps').value = p.fps;
+          if (p.incAudio !== undefined) $('chkIncludeAudio').checked = p.incAudio;
+          if (p.cleanThumb !== undefined) $('chkCleanThumb').checked = p.cleanThumb;
+          return p;
+        } catch (_) { return null; }
+      }
+
+      // ----------------------------------------------------------------------
+      // 3. ENGINE BOOTSTRAP & UNIVERSAL MODULE SYNC
+      // ----------------------------------------------------------------------
+      function initEngineIfReady() {
+        if (engine) return true;
+        const EngineCls = (window.MythicStudio && window.MythicStudio.Engine) || window.DivyaCinemaEngine;
+        if (!EngineCls) return false;
+
+        engine = new EngineCls($('stageCanvas'), {
+          onLog: (m) => log(m),
+          onPlayState: (isPlaying) => {
+            $('btnPlay').textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+          },
+          onTimeUpdate: (cur, total) => {
+            $('timecode').textContent = `${fmtTime(cur)} / ${fmtTime(total)}`;
+            $('slScrub').max = Math.max(0.1, total);
+            $('slScrub').value = cur;
+          },
+          onSceneChange: (scene, idx, part) => {
+            $('stageStatusPill').textContent = `🎬 ${part.shortLabel || part.id} • ${scene.label || scene.id}`;
+            highlightActiveScene(scene.id);
+          },
+          onPartSwitch: (partId) => {
+            $('selActivePart').value = partId;
+            refreshSceneNavigator();
+            drawWaveform();
+          },
+          onStateChange: () => {
+            refreshAllUI();
+          }
+        });
+
+        applyUIToEngine();
+        engine.renderFrame();
+        log('✅ Universal Divya Cinema Engine v4.0 initialized!');
+        return true;
+      }
+
+      function applyUIToEngine() {
+        if (!engine) return;
+        engine.projectName = $('inProjectName').value.trim() || 'untold_verse';
+        engine.audio.cloudBaseUrl = $('inCloudUrl').value.trim();
+        engine.audio.voVol = Number($('slVoVol').value) / 100;
+        engine.audio.sfxVol = Number($('slSfxVol').value) / 100;
+        engine.audio.bgmVol = Number($('slBgmVol').value) / 100;
+        engine.audio.autoDuckBgm = $('chkAutoDuck').checked;
+        engine.showSubtitles = $('chkSubs').checked;
+        engine.captionMicroTrim = Number($('slCapTrim').value);
+        engine.watermarkEnabled = $('chkWatermark').checked;
+        engine.watermarkStyle = $('selWmStyle').value;
+        engine.watermarkPosition = $('selWmPos').value;
+        engine.watermarkOpacity = Number($('slWmOp').value) / 100;
+      }
+
+      // ----------------------------------------------------------------------
+      // 4. UI REFRESHERS (MODULE PILLS, PARTS, SCENES, WAVEFORM, COUNTS)
+      // ----------------------------------------------------------------------
+      function refreshModulePills() {
+        const reg = window.MythicStudio || {};
+        const hasEng = !!((reg.Engine) || window.DivyaCinemaEngine);
+        const sets = Object.keys(reg.Sets || {});
+        const chars = Object.keys(reg.Characters || {});
+        const parts = engine ? engine.getOrderedParts() : Object.values(reg.Parts || {});
+
+        const wrap = $('modulePills');
+        wrap.innerHTML = '';
+
+        const addPill = (txt, cls, onclick = null) => {
+          const el = document.createElement('span');
+          el.className = 'mod-pill ' + cls;
+          el.textContent = txt;
+          if (onclick) el.onclick = onclick;
+          wrap.appendChild(el);
+        };
+
+        addPill(hasEng ? '✓ engine v4' : 'engine', hasEng ? 'loaded' : '');
+        addPill(`🏛️ ${sets.length} Sets`, sets.length > 0 ? 'loaded' : '');
+        addPill(`🧍 ${chars.length} Chars`, chars.length > 0 ? 'loaded' : '');
+        addPill(`🎞️ ${parts.length} Parts`, parts.length > 0 ? 'loaded' : '');
+
+        if (sets.length + chars.length + parts.length > 0) {
+          addPill(pillsExpanded ? '▲ Hide Details' : '▼ Inspect Modules', 'summary', () => {
+            pillsExpanded = !pillsExpanded;
+            refreshModulePills();
+          });
+        }
+
+        if (pillsExpanded) {
+          parts.forEach(p => addPill(p.id, 'loaded'));
+          sets.forEach(s => addPill('set:' + s, 'loaded'));
+          chars.forEach(c => addPill('char:' + c, 'loaded'));
+        }
+      }
+
+      function refreshPartsDropdown() {
+        const sel = $('selActivePart');
+        const parts = engine ? engine.getOrderedParts() : [];
+        if (parts.length === 0) {
+          sel.innerHTML = '<option value="">No Parts Loaded Yet</option>';
+          $('audioCountBadge').textContent = '0 / 0 AUDIOS';
+          $('linesCountBadge').textContent = '0 LINES';
+          return;
+        }
+
+        const active = engine.getActivePart();
+        sel.innerHTML = parts.map(p => {
+          const hasVO = engine.audio.voBuffers.has(p.id) ? '🎙️ ' : '';
+          const dur = engine.getPartDuration(p).toFixed(1);
+          return `<option value="${p.id}" ${active && active.id === p.id ? 'selected' : ''}>${hasVO}${p.title || p.id} (${dur}s)</option>`;
+        }).join('');
+
+        let voCount = 0;
+        parts.forEach(p => { if (engine.audio.voBuffers.has(p.id)) voCount++; });
+        $('audioCountBadge').textContent = `${voCount} / ${parts.length} AUDIOS`;
+
+        const totalDur = engine.getTotalDuration();
+        $('timecode').textContent = `${fmtTime(engine.currentTime)} / ${fmtTime(totalDur)}`;
+        $('slScrub').max = Math.max(0.1, totalDur);
+        $('inEndSec').value = totalDur.toFixed(1);
+
+        // Update Active Part Sync Offset Slider
+        const sync = active ? (engine.audioSyncOffsets[active.id] || 0) : 0;
+        $('slSync').value = sync;
+        $('valSync').textContent = sync.toFixed(2) + 's';
+
+        // Caption lines badge
+        const lines = active && Array.isArray(active.captions) ? active.captions.length : 0;
+        $('linesCountBadge').textContent = `${lines} LINES`;
+      }
+
+      function refreshSceneNavigator() {
+        const grid = $('sceneGrid');
+        const active = engine ? engine.getActivePart() : null;
+        if (!active || !Array.isArray(active.scenes) || active.scenes.length === 0) {
+          $('sceneCountBadge').textContent = '0 SCENES';
+          grid.innerHTML = '<div style="font-size:12px;color:var(--muted);grid-column:1/-1">Load any chapter part (.js) to jump directly to any shot.</div>';
+          return;
+        }
+
+        $('sceneCountBadge').textContent = `${active.scenes.length} SCENES`;
+        grid.innerHTML = '';
+
+        // Compute part offset if in full_movie mode
+        let partBase = 0;
+        if (engine.playbackMode === 'full_movie') {
+          const { segments } = engine.getMovieSegments();
+          const seg = segments.find(s => s.part.id === active.id);
+          if (seg) partBase = seg.movieStart;
+        }
+
+        active.scenes.forEach((sc, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'scene-btn';
+          btn.dataset.sceneId = sc.id;
+          btn.innerHTML = `<span class="sc-meta">#${String(idx + 1).padStart(2, '0')} • ${sc.start.toFixed(1)}s–${sc.end.toFixed(1)}s</span><span class="sc-name">${sc.label || sc.id}</span>`;
+          btn.onclick = () => {
+            engine.seek(partBase + sc.start + 0.04);
+            highlightActiveScene(sc.id);
+          };
+          grid.appendChild(btn);
+        });
+      }
+
+      function highlightActiveScene(sceneId) {
+        document.querySelectorAll('.scene-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.sceneId === sceneId);
+        });
+      }
+
+      function drawWaveform() {
+        const c = $('waveCanvas');
+        if (!c) return;
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, c.width, c.height);
+        if (!engine) return;
+        const active = engine.getActivePart();
+        if (!active) return;
+        const peaks = engine.audio.voWaveforms.get(active.id);
+        if (!peaks) return;
+
+        const w = c.width, h = c.height;
+        const barW = w / peaks.length;
+        g.fillStyle = '#f5b942';
+        for (let i = 0; i < peaks.length; i++) {
+          const bh = Math.max(2, peaks[i] * (h - 4));
+          g.fillRect(i * barW, (h - bh) * 0.5, Math.max(1.2, barW - 1), bh);
+        }
+      }
+
+      function refreshSfxBadge() {
+        if (!engine) return;
+        const totalCloud = window.DivyaCinemaEngine ? window.DivyaCinemaEngine.CLOUD_SFX_FILES.length : 15;
+        const loaded = engine.audio.getLoadedCloudSfxCount();
+        $('sfxCountBadge').textContent = `${loaded} / ${totalCloud} SFX READY`;
+      }
+
+      function refreshAllUI() {
+        initEngineIfReady();
+        refreshModulePills();
+        refreshPartsDropdown();
+        refreshSceneNavigator();
+        refreshSfxBadge();
+        drawWaveform();
+        if (engine) {
+          const active = engine.getActivePart();
+          if (!active) {
+            $('stageStatusPill').textContent = '📦 Ready — Load part timeline (.js) to begin';
+          }
+          engine.renderFrame();
+        }
+      }
+
+      // ----------------------------------------------------------------------
+      // 5. ASYNC NON-FREEZING MULTI-JS LOADER (ZERO MOBILE/TABLET HANG!)
+      // ----------------------------------------------------------------------
+      async function loadJSFilesAsync(fileList) {
+        const files = Array.from(fileList || []);
+        if (files.length === 0) return;
+
+        // Always execute engine.js FIRST if selected in batch!
+        files.sort((a, b) => {
+          const aEng = /engine\.js$/i.test(a.name) ? 0 : (/^(set_|char_)/i.test(a.name) ? 1 : 2);
+          const bEng = /engine\.js$/i.test(b.name) ? 0 : (/^(set_|char_)/i.test(b.name) ? 1 : 2);
+          return aEng - bEng || a.name.localeCompare(b.name);
+        });
+
+        log(`📂 Loading ${files.length} JS module(s) asynchronously...`);
+        let ok = 0;
+
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          try {
+            const text = await file.text();
+            const s = document.createElement('script');
+            s.textContent = text;
+            document.body.appendChild(s);
+            ok++;
+            $('stageStatusPill').textContent = `⏳ Loading ${i + 1}/${files.length}: ${file.name}`;
+          } catch (err) {
+            log(`❌ Error in ${file.name}: ${err.message}`);
+          }
+          // Yield back to browser so Xiaomi Pad 6 / Mobile touch UI stays 100% responsive!
+          await new Promise(r => setTimeout(r, 12));
+        }
+
+        initEngineIfReady();
+        refreshAllUI();
+        log(`✅ Loaded ${ok}/${files.length} JS module(s) cleanly.`);
+      }
+
+      // ----------------------------------------------------------------------
+      // 6. SMART BATCH AUDIO AUTO-MAPPER (Part 1–7)
+      // ----------------------------------------------------------------------
+      async function handleBatchVOFiles(fileList) {
+        if (!initEngineIfReady()) { log('⚠️ Load engine.js first!'); return; }
+        const files = Array.from(fileList || []);
+        const parts = engine.getOrderedParts();
+        if (parts.length === 0) {
+          log('⚠️ Load at least 1 Part Timeline (.js) before batch-attaching VO audios.');
+          return;
+        }
+
+        let mapped = 0;
+        for (const file of files) {
+          const low = file.name.toLowerCase();
+          let matched = null;
+
+          // Match via explicit part hints or part number in filename (e.g., part1_vo.mp3, p2.wav, 03.mp3)
+          for (const p of parts) {
+            const hints = p.audioHints || [p.id.toLowerCase(), `part${p.order}`, `part_${p.order}`, `p${p.order}`];
+            if (hints.some(h => low.includes(String(h).toLowerCase()))) { matched = p; break; }
+          }
+          if (!matched) {
+            const numMatch = low.match(/(?:part[\s_-]*|p[\s_-]*|ch[\s_-]*)(\d+)/i) || low.match(/(\d+)/);
+            if (numMatch) {
+              const idx = parseInt(numMatch[1], 10);
+              matched = parts.find(p => p.order === idx) || parts[idx - 1] || null;
+            }
+          }
+
+          if (matched) {
+            try {
+              await engine.audio.loadPartVO(matched.id, file);
+              mapped++;
+            } catch (e) { log(`❌ Audio decode failed (${file.name}): ${e.message}`); }
+          } else {
+            log(`⚠️ Could not auto-match "${file.name}" — use 🎙️ Load Active Part VO.`);
+          }
+          await new Promise(r => setTimeout(r, 8));
+        }
+
+        refreshPartsDropdown();
+        drawWaveform();
+        log(`⚡ Batch VO complete: ${mapped}/${files.length} audio file(s) mapped.`);
+      }
+
+      // ----------------------------------------------------------------------
+      // 7. EXPORT UI HELPERS
+      // ----------------------------------------------------------------------
+      function getExportConfig() {
+        const [w, h] = $('selRes').value.split('x').map(Number);
+        return {
+          width: w || 1920,
+          height: h || 1080,
+          fps: Number($('selFps').value) || 30,
+          startSec: Math.max(0, Number($('inStartSec').value) || 0),
+          endSec: Math.max(0.1, Number($('inEndSec').value) || (engine ? engine.getTotalDuration() : 10)),
+          includeAudio: $('chkIncludeAudio').checked,
+          baseName: $('inProjectName').value.trim() || 'untold_verse'
+        };
+      }
+
+      function showExportUI(title, sub, pct = 0) {
+        $('exportOverlay').classList.add('show');
+        $('expTitle').textContent = title;
+        $('expSub').textContent = sub;
+        $('expFill').style.width = `${pct}%`;
+      }
+      function hideExportUI() {
+        $('exportOverlay').classList.remove('show');
+      }
+
+      function downloadTextFile(text, filename, mime = 'text/plain;charset=utf-8') {
+        const blob = new Blob([text], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 4000);
+      }
+
+      // ----------------------------------------------------------------------
+      // 8. WIRE ALL STUDIO BUTTONS, SLIDERS, TOGGLES & KEYBOARD SHORTCUTS
+      // ----------------------------------------------------------------------
+      $('btnLoadJS').onclick = () => $('pickJS').click();
+      $('pickJS').onchange = (e) => { loadJSFilesAsync(e.target.files); e.target.value = ''; };
+
+      $('btnBatchVO').onclick = () => $('pickBatchVO').click();
+      $('pickBatchVO').onchange = (e) => { handleBatchVOFiles(e.target.files); e.target.value = ''; };
+
+      $('btnActiveVO').onclick = () => $('pickActiveVO').click();
+      $('pickActiveVO').onchange = async (e) => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!f || !initEngineIfReady()) return;
+        const active = engine.getActivePart();
+        if (!active) { log('⚠️ Load a Part Timeline (.js) first!'); return; }
+        try {
+          await engine.audio.loadPartVO(active.id, f);
+          refreshPartsDropdown();
+          drawWaveform();
+        } catch (err) { log(`❌ VO decode error: ${err.message}`); }
+      };
+
+      $('selActivePart').onchange = (e) => {
+        if (engine && e.target.value) engine.setActivePart(e.target.value);
+      };
+
+      $('inProjectName').oninput = () => {
+        if (engine) engine.projectName = $('inProjectName').value.trim() || 'untold_verse';
+        savePrefs();
+      };
+
+      // Transport Controls
+      $('btnPlay').onclick = () => { if (initEngineIfReady()) engine.togglePlay(); };
+      $('btnZero').onclick = () => { if (engine) engine.seek(0); };
+      $('btnBack5').onclick = () => { if (engine) engine.seek(engine.currentTime - 5); };
+      $('btnFwd5').onclick = () => { if (engine) engine.seek(engine.currentTime + 5); };
+
+      $('slScrub').oninput = (e) => {
+        if (engine) engine.seek(parseFloat(e.target.value));
+      };
+
+      $('btnAudio').onclick = (e) => {
+        if (!engine) return;
+        engine.audio.audioEnabled = !engine.audio.audioEnabled;
+        e.currentTarget.classList.toggle('on', engine.audio.audioEnabled);
+        e.currentTarget.textContent = engine.audio.audioEnabled ? '🎙️ Audio ON' : '🔇 Audio OFF';
+        if (!engine.audio.audioEnabled) engine.audio.stopAllLive();
+        else if (engine.playing) engine.seek(engine.currentTime);
+      };
+
+      $('btnSFX').onclick = (e) => {
+        if (!engine) return;
+        engine.audio.sfxEnabled = !engine.audio.sfxEnabled;
+        e.currentTarget.classList.toggle('on', engine.audio.sfxEnabled);
+        e.currentTarget.textContent = engine.audio.sfxEnabled ? '✨ SFX ON' : '✨ SFX OFF';
+      };
+
+      $('btnPNG').onclick = () => {
+        if (!initEngineIfReady()) return;
+        const clean = $('chkCleanThumb').checked;
+        const w = clean ? 3840 : 1920, h = clean ? 2160 : 1080;
+        const dataUrl = engine.capturePNG(w, h, clean);
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `${engine.projectName}_${clean ? '4k_thumb' : 'frame'}_${engine.currentTime.toFixed(1)}s.png`;
+        a.click();
+        log(`📸 Saved ${w}×${h} PNG ${clean ? '(Clean 4K Thumbnail)' : 'Snapshot'}.`);
+      };
+
+      $('btnTiles').onclick = (e) => {
+        if (!engine) return;
+        engine.showTiles = !engine.showTiles;
+        e.currentTarget.classList.toggle('on', engine.showTiles);
+        e.currentTarget.textContent = engine.showTiles ? '🏷️ Tiles ON' : '🏷️ Tiles OFF';
+        engine.renderFrame();
+      };
+
+      $('btnLetterbox').onclick = (e) => {
+        if (!engine) return;
+        engine.letterbox239 = !engine.letterbox239;
+        e.currentTarget.classList.toggle('on', engine.letterbox239);
+        e.currentTarget.textContent = engine.letterbox239 ? '🎞️ 2.39:1 ON' : '🎞️ 2.39:1 OFF';
+        engine.renderFrame();
+      };
+
+      $('btnLipSync').onclick = (e) => {
+        if (!engine) return;
+        engine.lipSyncEnabled = !engine.lipSyncEnabled;
+        e.currentTarget.classList.toggle('on', engine.lipSyncEnabled);
+        engine.renderFrame();
+      };
+
+      $('btnGuides').onclick = (e) => {
+        if (!engine) return;
+        engine.showGuides = !engine.showGuides;
+        e.currentTarget.classList.toggle('active', engine.showGuides);
+        engine.renderFrame();
+      };
+
+      $('btnFullscreen').onclick = () => {
+        const el = $('stageBox');
+        if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      };
+
+      // Single Part vs Full Movie Mode
+      $('btnModeSingle').onclick = () => {
+        if (!engine) return;
+        engine.pause();
+        engine.playbackMode = 'single';
+        engine.currentTime = 0;
+        $('btnModeSingle').classList.add('active');
+        $('btnModeFull').classList.remove('active');
+        refreshAllUI();
+      };
+
+      $('btnModeFull').onclick = () => {
+        if (!engine) return;
+        engine.pause();
+        engine.playbackMode = 'full_movie';
+        engine.currentTime = 0;
+        $('btnModeFull').classList.add('active');
+        $('btnModeSingle').classList.remove('active');
+        refreshAllUI();
+      };
+
+      // Audio Sync Offset
+      $('slSync').oninput = (e) => {
+        const v = parseFloat(e.target.value);
+        $('valSync').textContent = v.toFixed(2) + 's';
+        if (engine && engine.getActivePart()) {
+          engine.audioSyncOffsets[engine.getActivePart().id] = v;
+          if (engine.playing) engine.seek(engine.currentTime);
+          else engine.renderFrame();
+        }
+      };
+      $('btnResetSync').onclick = () => {
+        $('slSync').value = 0; $('valSync').textContent = '0.00s';
+        if (engine && engine.getActivePart()) {
+          engine.audioSyncOffsets[engine.getActivePart().id] = 0;
+          engine.renderFrame();
+        }
+      };
+
+      $('btnClearLog').onclick = () => {
+        logLines.length = 0;
+        $('logBox').textContent = '';
+      };
+
+      // Section 2: Cloud SFX CDN & BGM Mixer
+      $('btnFetchSFX').onclick = async (e) => {
+        if (!initEngineIfReady()) { log('⚠️ Load engine.js first!'); return; }
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        savePrefs();
+        await engine.audio.fetchCloudSFX($('inCloudUrl').value.trim(), (done, total, loaded) => {
+          $('sfxCountBadge').textContent = `${loaded} / ${total} SFX READY`;
+          btn.textContent = `☁️ Fetching ${done}/${total}...`;
+        });
+        btn.disabled = false;
+        btn.textContent = '☁️ Fetch Cloud SFX';
+        refreshSfxBadge();
+      };
+
+      $('btnLocalSFX').onclick = () => $('pickLocalSFX').click();
+      $('pickLocalSFX').onchange = async (e) => {
+        if (!initEngineIfReady()) return;
+        await engine.audio.loadLocalSFXFiles(e.target.files);
+        e.target.value = '';
+        refreshSfxBadge();
+      };
+
+      $('btnAttachBGM').onclick = () => $('pickBGM').click();
+      $('pickBGM').onchange = async (e) => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!f || !initEngineIfReady()) return;
+        try {
+          await engine.audio.loadBGMFile(f);
+          $('btnAttachBGM').textContent = `🎶 ${f.name.slice(0, 22)}`;
+        } catch (err) { log(`❌ BGM decode error: ${err.message}`); }
+      };
+
+      $('btnClearBGM').onclick = () => {
+        if (!engine) return;
+        engine.audio.clearBGM();
+        $('btnAttachBGM').textContent = '🎶 Attach BGM Track';
+      };
+
+      $('chkAutoDuck').onchange = () => {
+        if (engine) engine.audio.autoDuckBgm = $('chkAutoDuck').checked;
+        savePrefs();
+      };
+
+      $('slVoVol').oninput = (e) => {
+        $('valVoVol').textContent = e.target.value + '%';
+        if (engine) engine.audio.voVol = Number(e.target.value) / 100;
+        savePrefs();
+      };
+      $('slSfxVol').oninput = (e) => {
+        $('valSfxVol').textContent = e.target.value + '%';
+        if (engine) engine.audio.sfxVol = Number(e.target.value) / 100;
+        savePrefs();
+      };
+      $('slBgmVol').oninput = (e) => {
+        $('valBgmVol').textContent = e.target.value + '%';
+        if (engine) engine.audio.bgmVol = Number(e.target.value) / 100;
+        savePrefs();
+      };
+
+      // Section 3: Subtitles & .SRT Export
+      $('chkSubs').onchange = () => {
+        if (engine) { engine.showSubtitles = $('chkSubs').checked; engine.renderFrame(); }
+        savePrefs();
+      };
+
+      document.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('[data-lang]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (engine) { engine.subLang = btn.dataset.lang; engine.renderFrame(); }
+          savePrefs();
+        };
+      });
+
+      document.querySelectorAll('[data-wds]').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('[data-wds]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (engine) { engine.subWordsOnScreen = Number(btn.dataset.wds); engine.renderFrame(); }
+          savePrefs();
+        };
+      });
+
+      document.querySelectorAll('[data-substyle]').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('[data-substyle]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (engine) { engine.subStyle = btn.dataset.substyle; engine.renderFrame(); }
+          savePrefs();
+        };
+      });
+
+      $('slCapTrim').oninput = (e) => {
+        const v = parseFloat(e.target.value);
+        $('valCapTrim').textContent = v.toFixed(2) + 's';
+        if (engine) { engine.captionMicroTrim = v; engine.renderFrame(); }
+        savePrefs();
+      };
+
+      const exportSrt = (scope, lang) => {
+        if (!initEngineIfReady()) return;
+        const srt = engine.generateSRT(scope, lang);
+        const active = engine.getActivePart();
+        const name = `${engine.projectName}_${scope === 'full_movie' ? 'full_movie' : (active ? active.id : 'part')}_${lang}.srt`;
+        downloadTextFile(srt, name, 'text/plain;charset=utf-8');
+        log(`💬 Downloaded ${name}`);
+      };
+      $('btnSrtPartHi').onclick = () => exportSrt('part', 'hi');
+      $('btnSrtPartEn').onclick = () => exportSrt('part', 'en');
+      $('btnSrtFullHi').onclick = () => exportSrt('full_movie', 'hi');
+      $('btnSrtFullEn').onclick = () => exportSrt('full_movie', 'en');
+
+      // Section 4: On-Screen Brand Watermark
+      $('chkWatermark').onchange = () => {
+        if (engine) { engine.watermarkEnabled = $('chkWatermark').checked; engine.renderFrame(); }
+        savePrefs();
+      };
+      $('selWmStyle').onchange = () => {
+        if (engine) { engine.watermarkStyle = $('selWmStyle').value; engine.renderFrame(); }
+        savePrefs();
+      };
+      $('selWmPos').onchange = () => {
+        if (engine) { engine.watermarkPosition = $('selWmPos').value; engine.renderFrame(); }
+        savePrefs();
+      };
+      $('slWmOp').oninput = (e) => {
+        $('valWmOp').textContent = e.target.value + '%';
+        if (engine) { engine.watermarkOpacity = Number(e.target.value) / 100; engine.renderFrame(); }
+        savePrefs();
+      };
+
+      $('btnCustomLogo').onclick = () => $('pickLogoPNG').click();
+      $('pickLogoPNG').onchange = (e) => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!f || !initEngineIfReady()) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            engine.customWatermarkImg = img;
+            engine.renderFrame();
+            log(`🖼️ Custom Brand Logo PNG attached: ${f.name}`);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(f);
+      };
+      $('btnResetLogo').onclick = () => {
+        if (!engine) return;
+        engine.customWatermarkImg = null;
+        engine.renderFrame();
+        log('↺ Restored Built-In 4K Vector Emblem (THE UNTOLD VERSE).');
+      };
+
+      // Section 5: Pure H.264/AAC-LC MP4 & WAV Stem Exports
+      $('selRes').onchange = savePrefs;
+      $('selFps').onchange = savePrefs;
+      $('chkIncludeAudio').onchange = savePrefs;
+      $('chkCleanThumb').onchange = savePrefs;
+
+      document.querySelectorAll('[data-range]').forEach(btn => {
+        btn.onclick = () => {
+          const dur = engine ? engine.getTotalDuration() : 0;
+          const r = btn.dataset.range;
+          if (r === 'full')        { $('inStartSec').value = 0;  $('inEndSec').value = dur.toFixed(1); }
+          else if (r === '0-45')   { $('inStartSec').value = 0;  $('inEndSec').value = Math.min(45, dur).toFixed(1); }
+          else if (r === '45-90')  { $('inStartSec').value = Math.min(45, dur).toFixed(1); $('inEndSec').value = Math.min(90, dur).toFixed(1); }
+          else if (r === '90-end') { $('inStartSec').value = Math.min(90, dur).toFixed(1); $('inEndSec').value = dur.toFixed(1); }
+        };
+      });
+
+      $('btnCancelExport').onclick = () => { if (engine) engine.cancelExport(); };
+
+      $('btnExportPartMP4').onclick = async () => {
+        if (!initEngineIfReady()) return;
+        const active = engine.getActivePart();
+        if (!active) { log('⚠️ Load a Part Timeline (.js) first!'); return; }
+        const cfg = getExportConfig();
+        const fname = `${cfg.baseName}_${active.id}_${cfg.width}x${cfg.height}_${cfg.fps}fps.mp4`;
+        showExportUI('🎥 Exporting Active Part MP4 (RAM-Flush)', fname, 0);
+        try {
+          await engine.exportMP4({
+            ...cfg,
+            filename: fname,
+            fullMovie: false,
+            onProgress: (p) => showExportUI('🎥 Exporting Active Part MP4 (H.264 + AAC)', p.msg, p.pct)
+          });
+        } finally { hideExportUI(); }
+      };
+
+      $('btnExportChunks').onclick = async () => {
+        if (!initEngineIfReady()) return;
+        const active = engine.getActivePart();
+        if (!active) { log('⚠️ Load a Part Timeline (.js) first!'); return; }
+        const cfg = getExportConfig();
+        showExportUI('📦 Exporting 45s Chunks (4K Safe)', 'Splitting cleanly to protect Tablet RAM...', 0);
+        try {
+          await engine.exportChunkedMP4({
+            ...cfg,
+            chunkSec: 45,
+            baseName: `${cfg.baseName}_${active.id}`,
+            onProgress: (p) => showExportUI('📦 4K-Safe 45s Chunk Export (H.264 + AAC)', p.msg, p.pct)
+          });
+        } finally { hideExportUI(); }
+      };
+
+      $('btnBatchExport').onclick = async () => {
+        if (!initEngineIfReady()) return;
+        const cfg = getExportConfig();
+        showExportUI('🎞️ Batch Exporting All Parts (MP4)', 'Preparing ordered parts...', 0);
+        try {
+          await engine.exportBatchAllPartsMP4({
+            ...cfg,
+            onProgress: (p) => showExportUI('🎞️ Batch Export All Parts (H.264 + AAC)', p.msg, p.pct)
+          });
+        } finally { hideExportUI(); }
+      };
+
+      $('btnExportFullMovie').onclick = async () => {
+        if (!initEngineIfReady()) return;
+        const parts = engine.getOrderedParts();
+        if (parts.length === 0) { log('⚠️ Load Part Timelines (.js) first!'); return; }
+        const cfg = getExportConfig();
+        const prevMode = engine.playbackMode;
+        engine.playbackMode = 'full_movie';
+        const fullDur = engine.getTotalDuration();
+        engine.playbackMode = prevMode;
+        const fname = `${cfg.baseName}_FULL_MOVIE_${cfg.width}x${cfg.height}_${cfg.fps}fps.mp4`;
+        showExportUI('🎬 Exporting Full Stitched Movie MP4', fname, 0);
+        try {
+          await engine.exportMP4({
+            ...cfg,
+            filename: fname,
+            fullMovie: true,
+            startSec: 0,
+            endSec: fullDur,
+            onProgress: (p) => showExportUI('🎬 Full Stitched Movie MP4 (RAM-Flush)', p.msg, p.pct)
+          });
+        } finally { hideExportUI(); }
+      };
+
+      $('btnExportMasterWAV').onclick = async () => {
+        if (!initEngineIfReady()) return;
+        const cfg = getExportConfig();
+        const isFull = engine.playbackMode === 'full_movie';
+        await engine.exportAudioWAV({
+          sfxOnly: false,
+          fullMovie: isFull,
+          startSec: isFull ? 0 : cfg.startSec,
+          endSec: isFull ? null : cfg.endSec
+        });
+      };
+
+      $('btnExportSFXStem').onclick = async () => {
+        if (!initEngineIfReady()) return;
+        const cfg = getExportConfig();
+        const isFull = engine.playbackMode === 'full_movie';
+        await engine.exportAudioWAV({
+          sfxOnly: true,
+          fullMovie: isFull,
+          startSec: isFull ? 0 : cfg.startSec,
+          endSec: isFull ? null : cfg.endSec
+        });
+      };
+
+      // Keyboard Shortcuts (PC Pro Convenience)
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes((e.target && e.target.tagName) || '')) return;
+        if (e.code === 'Space') { e.preventDefault(); if (engine) engine.togglePlay(); }
+        else if (e.code === 'ArrowLeft') { e.preventDefault(); if (engine) engine.seek(engine.currentTime - 5); }
+        else if (e.code === 'ArrowRight') { e.preventDefault(); if (engine) engine.seek(engine.currentTime + 5); }
+      });
+
+      // Boot Sequence
+      window.addEventListener('load', () => {
+        const prefs = loadPrefs();
+        const ready = initEngineIfReady();
+        if (ready && prefs) {
+          if (prefs.subLang) {
+            engine.subLang = prefs.subLang;
+            document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === prefs.subLang));
+          }
+          if (prefs.subWds) {
+            engine.subWordsOnScreen = Number(prefs.subWds);
+            document.querySelectorAll('[data-wds]').forEach(b => b.classList.toggle('active', Number(b.dataset.wds) === Number(prefs.subWds)));
+          }
+          if (prefs.subStyle) {
+            engine.subStyle = prefs.subStyle;
+            document.querySelectorAll('[data-substyle]').forEach(b => b.classList.toggle('active', b.dataset.substyle === prefs.subStyle));
+          }
+        }
+        refreshAllUI();
+        if (!ready) {
+          log('Waiting for JS modules — tap 📁 Load Parts / JS (.js) to load engine.js + sets + chars + parts!');
+        } else {
+          log('Studio Ready! Tap ☁️ Fetch Cloud SFX to pre-load your 15 GitHub MP3s, then load Part Timeline (.js) & VO Audio.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
