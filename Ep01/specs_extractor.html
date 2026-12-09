@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE UNTOLD VERSE — Auto Spec Extractor</title>
+<style>
+  body { background:#0b0d14; color:#f3e8d2; font-family:system-ui,sans-serif; padding:16px; margin:0; }
+  h2 { color:#f5c55a; margin:0 0 8px; font-size:18px; }
+  #status { color:#8ef0b2; font-size:14px; margin-bottom:12px; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  button {
+    background:#d49b2a; color:#0b0d14; border:none; border-radius:8px;
+    padding:12px 18px; font-weight:700; font-size:15px; cursor:pointer;
+  }
+  button.sec { background:#232a3d; color:#f3e8d2; border:1px solid #44506d; }
+  textarea {
+    width:100%; height:68vh; background:#121622; color:#d9e2f2;
+    border:1px solid #2e3750; border-radius:8px; padding:12px;
+    font-family:monospace; font-size:12px; box-sizing:border-box;
+  }
+</style>
+</head>
+<body>
+<h2>🎬 THE UNTOLD VERSE — Ep01 Auto Spec Extractor</h2>
+<div id="status">⏳ Loading engine, 8 sets, 14 characters & VO script...</div>
+<div class="btns">
+  <button id="btnCopy">📋 COPY ALL SPECS</button>
+  <button id="btnDl" class="sec">📥 Download studio_specs.txt</button>
+  <button id="btnCopyEng" class="sec">📋 Copy engine.js Only (Backup)</button>
+</div>
+<textarea id="out" readonly placeholder="Scanning files..."></textarea>
+<canvas id="stageCanvas" width="1920" height="1080" style="display:none"></canvas>
+
+<!-- Load all locked scripts read-only to inspect live window.MythicStudio -->
+<script src="engine.js"></script>
+<script src="set_swarglok.js"></script>
+<script src="set_samudra.js"></script>
+<script src="set_meghshikhar.js"></script>
+<script src="set_sumeru.js"></script>
+<script src="set_gufa.js"></script>
+<script src="set_surya_akash.js"></script>
+<script src="set_ashram.js"></script>
+<script src="set_van.js"></script>
+<script src="char_anjana.js"></script>
+<script src="char_bal_hanuman.js"></script>
+<script src="char_devta_sabha.js"></script>
+<script src="char_garuda.js"></script>
+<script src="char_hanuman.js"></script>
+<script src="char_indra.js"></script>
+<script src="char_jambavan.js"></script>
+<script src="char_kesari_kunjar.js"></script>
+<script src="char_rahu_surya.js"></script>
+<script src="char_ram_lakshman.js"></script>
+<script src="char_rishi_muni.js"></script>
+<script src="char_sugriva.js"></script>
+<script src="char_vanar_sena.js"></script>
+<script src="char_vayudev.js"></script>
+
+<script>
+(async () => {
+  const SETS = [
+    'set_swarglok.js','set_samudra.js','set_meghshikhar.js','set_sumeru.js',
+    'set_gufa.js','set_surya_akash.js','set_ashram.js','set_van.js'
+  ];
+  const CHARS = [
+    'char_anjana.js','char_bal_hanuman.js','char_devta_sabha.js','char_garuda.js',
+    'char_hanuman.js','char_indra.js','char_jambavan.js','char_kesari_kunjar.js',
+    'char_rahu_surya.js','char_ram_lakshman.js','char_rishi_muni.js','char_sugriva.js',
+    'char_vanar_sena.js','char_vayudev.js'
+  ];
+
+  const getTxt = async (f) => {
+    try { const r = await fetch('./' + f); return r.ok ? await r.text() : '[HTTP ' + r.status + ']'; }
+    catch (e) { return '[ERR: ' + e.message + ']'; }
+  };
+
+  const uniq = (arr) => [...new Set(arr)];
+  const safeJson = (obj) => {
+    try { return JSON.stringify(obj, (k, v) => typeof v === 'function' ? '[fn]' : v); }
+    catch { return '[unserializable]'; }
+  };
+
+  const extractMetaBlock = (src) => {
+    const m = src.match(/STUDIO_META\s*[:=]\s*\{[\s\S]{0,1600}?\n\s*\}/);
+    return m ? m[0].replace(/\s+/g, ' ').slice(0, 1200) : '';
+  };
+
+  const scanFile = (name, src) => {
+    const header = src.split('\n').slice(0, 22).filter(l => /\/\/|\/\*|\*|STUDIO|register|MythicStudio|Sets\.|Characters\.|groundY|modes|forms|actions/i.test(l)).join('\n');
+    const regMatches = uniq([...src.matchAll(/(?:MythicStudio\.(?:Sets|Characters)\.[A-Za-z0-9_]+|register(?:Set|Character)\s*\([^)]+\))/g)].map(m => m[0]));
+    const propsUsed = uniq([...src.matchAll(/\b(?:props|setProps|opts|p|cfg)\.([a-zA-Z_][a-zA-Z0-9_]*)/g)].map(m => m[1]))
+      .filter(k => !['length','push','map','forEach','filter','slice','toString','call','apply','bind'].includes(k));
+    const modesFormsActions = uniq([...src.matchAll(/(?:mode|form|action|lighting|state|pose|style)\s*(?:===|!==|==)\s*['"`]([^'"`]+)['"`]|case\s*['"`]([^'"`]+)['"`]\s*:/g)]
+      .map(m => m[1] || m[2]).filter(Boolean));
+    const groundLines = uniq([...src.matchAll(/.*(?:groundY|horizonY|baseY|floorY|anchorY|defaultScale|recommendedY).*/gi)].map(m => m[0].trim())).slice(0, 5);
+    const metaSrc = extractMetaBlock(src);
+    return [
+      `### ${name}`,
+      regMatches.length ? `Register: ${regMatches.join(', ')}` : '',
+      metaSrc ? `MetaSrc: ${metaSrc}` : '',
+      modesFormsActions.length ? `Literals(mode/form/action/case): ${modesFormsActions.join(', ')}` : '',
+      propsUsed.length ? `PropsUsed: ${propsUsed.join(', ')}` : '',
+      groundLines.length ? `Y/Scale Hints: ${groundLines.join(' | ')}` : '',
+      header ? `Header:\n${header}` : ''
+    ].filter(Boolean).join('\n');
+  };
+
+  const extractEngineAPI = (src) => {
+    const lines = src.split('\n');
+    const out = [];
+    out.push('--- ENGINE TOP (Lines 1-140) ---');
+    out.push(lines.slice(0, 140).join('\n'));
+    out.push('\n--- ENGINE KEY SECTIONS (API / Render / Cast / Tile / Caption / Audio / Overlay / Camera / Lighting) ---');
+    const keyRe = /^\s*(?:async\s+)?(?:class\s+|function\s+|(?:registerPart|render|renderFrame|_?render(?:Set|Cast|Tile|Tiles|Caption|Captions|Transition|Watermark|Letterbox)|_?eval|_?getLighting|_?lighting|_?audio|_?sfx|_?synth|_?ambience|_?lip|onOverlay|play|seek|loadAudio|export)[A-Za-z0-9_]*\s*\()/i;
+    const picked = new Set();
+    lines.forEach((l, i) => {
+      if (keyRe.test(l) || /SFX_BANK|SYNTH|TILE_STYLE|SUBTITLE|LIGHTING|onOverlay\s*\(|_cleanThumbnailMode|watermarkPosition/.test(l)) {
+        const start = Math.max(0, i - 1);
+        const end = Math.min(lines.length, i + 28);
+        let block = '';
+        for (let j = start; j < end; j++) {
+          if (!picked.has(j)) { picked.add(j); block += `${j+1}: ${lines[j]}\n`; }
+        }
+        if (block) out.push(block.trimEnd());
+      }
+    });
+    return out.join('\n');
+  };
+
+  const lines = [];
+  const MS = window.MythicStudio || {};
+
+  lines.push('==================================================');
+  lines.push('THE UNTOLD VERSE — Ep01 VERIFIED STUDIO SPECS');
+  lines.push('==================================================\n');
+
+  // 1. Live window.MythicStudio runtime inspection
+  lines.push('## 1. LIVE RUNTIME: window.MythicStudio');
+  lines.push('Top Keys: ' + Object.keys(MS).join(', '));
+  if (MS.Sets) {
+    lines.push('\n### Registered Sets (Live Keys & STUDIO_META):');
+    for (const [k, v] of Object.entries(MS.Sets)) {
+      lines.push(`- Sets.${k} | keys=[${Object.keys(v||{}).join(',')}] | META=${safeJson(v && (v.STUDIO_META || v.meta || v.MODES || v.modes))}`);
+    }
+  }
+  if (MS.Characters) {
+    lines.push('\n### Registered Characters (Live Keys & STUDIO_META):');
+    for (const [k, v] of Object.entries(MS.Characters)) {
+      lines.push(`- Characters.${k} | keys=[${Object.keys(v||{}).join(',')}] | META=${safeJson(v && (v.STUDIO_META || v.meta))}`);
+    }
+  }
+
+  // 2. Source scan of all 8 Sets
+  lines.push('\n\n## 2. ALL 8 SETS — SOURCE VERIFICATION');
+  for (const f of SETS) {
+    const src = await getTxt(f);
+    lines.push(scanFile(f, src) + '\n');
+  }
+
+  // 3. Source scan of all 14 Characters
+  lines.push('\n## 3. ALL 14 CHARACTERS — SOURCE VERIFICATION');
+  for (const f of CHARS) {
+    const src = await getTxt(f);
+    lines.push(scanFile(f, src) + '\n');
+  }
+
+  // 4. Engine API
+  const engSrc = await getTxt('engine.js');
+  window._ENGINE_FULL = engSrc;
+  lines.push('\n## 4. ENGINE.JS API CONTRACT (Total size: ' + engSrc.length + ' chars)');
+  lines.push(extractEngineAPI(engSrc));
+
+  // 5. Full Master VO Script
+  const voSrc = await getTxt('VO_Script_Parts_division.md');
+  lines.push('\n\n## 5. FULL MASTER SCRIPT (VO_Script_Parts_division.md)');
+  lines.push(voSrc);
+
+  const finalTxt = lines.join('\n');
+  const ta = document.getElementById('out');
+  ta.value = finalTxt;
+  document.getElementById('status').textContent =
+    `✅ Done! Scanned 24/24 files | Total output: ${finalTxt.length.toLocaleString()} chars (~${Math.round(finalTxt.length/4).toLocaleString()} tokens)`;
+
+  const copyText = async (txt, label) => {
+    try { await navigator.clipboard.writeText(txt); }
+    catch { ta.value = txt; ta.select(); document.execCommand('copy'); ta.value = finalTxt; }
+    document.getElementById('status').textContent = `✅ Copied ${label} (${txt.length.toLocaleString()} chars)! Ab chat me paste kar do.`;
+  };
+
+  document.getElementById('btnCopy').onclick = () => copyText(finalTxt, 'ALL SPECS');
+  document.getElementById('btnCopyEng').onclick = () => copyText(window._ENGINE_FULL, 'engine.js');
+  document.getElementById('btnDl').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([finalTxt], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'studio_specs.txt';
+    a.click();
+  };
+})();
+</script>
+</body>
+</html>
